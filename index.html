@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibotion</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="./styles/global.css">
+    <link rel="stylesheet" href="./styles/gallery.css">
+    <link rel="stylesheet" href="./styles/modal.css">
+    <!-- Icons & Syntax Highlight -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    
+    <!-- CSS dinâmico será injetado aqui -->
+    <style id="dynamic-styles"></style>
+</head>
+<body>
+    <!-- Menu Superior Minimalista -->
+    <header class="top-nav">
+        <div class="logo"><i class="ph ph-command"></i> Bibotion</div>
+        <nav class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="buttons">Buttons</button>
+            <button class="filter-btn" data-filter="cards">Cards</button>
+            <button class="filter-btn" data-filter="navigation">Navigation</button>
+        </nav>
+        <div class="github-link"><i class="ph ph-github-logo"></i></div>
+    </header>
+
+    <!-- Galeria de Componentes -->
+    <main class="gallery-grid" id="gallery"></main>
+
+<!-- Modal de Detalhes -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-modal"><i class="ph ph-x"></i></button>
+            
+            <div class="modal-header">
+                <h2 id="modal-title">Component Name</h2>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Preview Grande Funcional -->
+                <div class="modal-preview" id="modal-preview"></div>
+                
+                <!-- Área de Código Estilo IDE -->
+                <div class="modal-code-section">
+                    
+                    <!-- Topo estilo Mac -->
+                    <div class="mac-window-header">
+                        <div class="mac-dots">
+                            <div class="mac-dot red"></div>
+                            <div class="mac-dot yellow"></div>
+                            <div class="mac-dot green"></div>
+                        </div>
+                    </div>
+
+                    <!-- Abas estilo VS Code -->
+                    <div class="code-tabs">
+                        <button class="code-tab active" data-target="html">index.html</button>
+                        <button class="code-tab" data-target="css">style.css</button>
+                        <button class="code-tab" data-target="js">script.js</button>
+                        <button class="copy-btn" id="copy-btn"><i class="ph ph-copy"></i> Copy Code</button>
+                    </div>
+                    
+                    <!-- Conteúdo -->
+                    <div class="code-blocks">
+                        <pre id="code-html" class="code-panel active"><code class="language-html"></code></pre>
+                        <pre id="code-css" class="code-panel"><code class="language-css"></code></pre>
+                        <pre id="code-js" class="code-panel"><code class="language-js"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

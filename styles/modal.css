@@ -1,0 +1,192 @@
+/* --- modal.css --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: #0f0f11;
+    width: 95%;
+    max-width: 1200px;
+    height: 85vh;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s;
+}
+.close-btn:hover { background: rgba(255,255,255,0.2); }
+
+.modal-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: #0a0a0c;
+}
+
+.modal-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* PREVIEW ÁREA */
+.modal-preview {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1a1a1e 0%, #050505 100%);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* IDE / CODE ÁREA (Estilo VS Code / macOS) */
+.modal-code-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e; /* Fundo clássico de IDE */
+    max-width: 50%; /* Evita que o código engula o preview */
+}
+
+/* Header falso do Mac */
+.mac-window-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    gap: 16px;
+}
+
+.mac-dots {
+    display: flex;
+    gap: 8px;
+}
+.mac-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.mac-dot.red { background: #ff5f56; }
+.mac-dot.yellow { background: #ffbd2e; }
+.mac-dot.green { background: #27c93f; }
+
+/* Abas de código */
+.code-tabs {
+    display: flex;
+    gap: 2px;
+    background: #252526;
+    padding: 0 16px;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.code-tab {
+    background: transparent;
+    border: none;
+    color: #858585;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: monospace;
+    padding: 10px 16px;
+    transition: all 0.2s;
+}
+.code-tab.active { 
+    background: #1e1e1e; 
+    color: #fff; 
+    border-top: 2px solid #007acc; /* Linha azul clássica do VS Code */
+}
+
+.copy-btn {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #ccc;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    margin-bottom: 6px;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.1); color: #fff;}
+
+/* Blocos de código com scroll fixo */
+.code-blocks {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+    position: relative;
+}
+
+.code-panel {
+    display: none;
+    margin: 0 !important;
+    background: transparent !important;
+}
+.code-panel.active {
+    display: block;
+}
+
+/* Força o PrismJS a ter rolagem horizontal e quebrar linhas longas corretamente */
+pre[class*="language-"] {
+    margin: 0;
+    padding: 0;
+    overflow-x: auto !important; /* Aqui consertamos o código vazando */
+    background: transparent !important;
+    text-shadow: none !important;
+}
+code[class*="language-"] {
+    white-space: pre !important; 
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Custom Scrollbar pro Código */
+.code-blocks::-webkit-scrollbar { height: 10px; width: 10px; }
+.code-blocks::-webkit-scrollbar-track { background: #1e1e1e; }
+.code-blocks::-webkit-scrollbar-thumb { background: #424242; border-radius: 5px; }
+.code-blocks::-webkit-scrollbar-thumb:hover { background: #4f4f4f; }
