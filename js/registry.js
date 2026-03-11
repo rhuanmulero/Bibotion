@@ -930,5 +930,273 @@ document.querySelectorAll('.c-mobile-dock').forEach(dock => {
 .actions button:hover { opacity: 0.6; }
 .actions button.danger { color: #ef4444; }`,
         js: `// Barra flutuante clara que contrasta brutalmente com o fundo escuro (estilo Vercel).`
+    },
+    // ==========================================
+    // 🚀 CATEGORIA: TEMPLATES (Landing Pages)
+    // ==========================================
+    {
+        id: "tpl-ai-saas", category: "templates", title: "AI SaaS Hero + Bento",
+        html: `
+<div class="t-ai-saas">
+    <nav class="t-nav">
+        <div class="logo">Nexus AI</div>
+        <button class="t-btn-primary">Get Started</button>
+    </nav>
+    <main class="t-hero">
+        <div class="t-badge">✨ Now in Public Beta</div>
+        <h1 class="t-title">Intelligence at<br>the speed of thought.</h1>
+        <p class="t-subtitle">Build, deploy, and scale AI models with zero configuration. The infrastructure of tomorrow, available today.</p>
+        
+        <div class="t-bento-grid">
+            <div class="t-bento-card span-2">
+                <i class="ph ph-cpu"></i>
+                <h3>Neural Engine</h3>
+            </div>
+            <div class="t-bento-card">
+                <i class="ph ph-lightning"></i>
+                <h3>Real-time</h3>
+            </div>
+        </div>
+    </main>
+</div>`,
+        css: `
+.t-ai-saas { 
+    width: 100%; height: 100%; 
+    background: radial-gradient(ellipse at top, rgba(var(--primary-rgb), 0.15), transparent 70%);
+    padding: 24px; display: flex; flex-direction: column; gap: 40px;
+    overflow-y: auto; overflow-x: hidden;
+}
+.t-ai-saas::-webkit-scrollbar { display: none; }
+.t-nav { display: flex; justify-content: space-between; align-items: center; }
+.t-nav .logo { font-weight: 600; font-size: 18px; color: #fff; }
+.t-btn-primary { 
+    background: #fff; color: #000; border: none; padding: 8px 16px; 
+    border-radius: 99px; font-weight: 600; cursor: pointer; transition: transform 0.2s;
+}
+.t-btn-primary:hover { transform: scale(1.05); }
+.t-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+.t-badge { 
+    background: rgba(var(--primary-rgb), 0.1); color: var(--primary);
+    padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 500;
+    border: 1px solid rgba(var(--primary-rgb), 0.3);
+}
+.t-title { font-size: 3rem; line-height: 1.1; color: #fff; letter-spacing: -0.04em; }
+.t-subtitle { color: #888; max-width: 400px; font-size: 15px; line-height: 1.5; }
+.t-bento-grid { 
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 600px; margin-top: 20px;
+}
+.t-bento-card {
+    background: rgba(20,20,20,0.6); border: 1px solid rgba(255,255,255,0.05);
+    padding: 32px; border-radius: 24px; text-align: left;
+    transition: transform 0.3s, border-color 0.3s; cursor: pointer;
+}
+.t-bento-card:hover { transform: translateY(-5px); border-color: rgba(var(--primary-rgb), 0.4); }
+.t-bento-card.span-2 { grid-column: span 2; }
+.t-bento-card i { font-size: 32px; color: var(--primary); margin-bottom: 16px; }
+.t-bento-card h3 { color: #fff; font-size: 20px; }`,
+        js: `// Estrutura de Landing Page com Bento Grid e tipografia Apple.`
+    },
+    {
+        id: "tpl-stealth-waitlist", category: "templates", title: "Stealth Startup Waitlist",
+        html: `
+<div class="t-stealth">
+    <div class="t-orb"></div>
+    <div class="t-content">
+        <i class="ph ph-planet t-icon"></i>
+        <h1>Something is coming.</h1>
+        <p>Join the inner circle. Limited spots available.</p>
+        <div class="t-input-group">
+            <input type="email" placeholder="Enter your email" class="t-input">
+            <button class="t-submit">Join <i class="ph ph-arrow-right"></i></button>
+        </div>
+    </div>
+</div>`,
+        css: `
+.t-stealth {
+    width: 100%; height: 100%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background: #000; overflow: hidden;
+}
+.t-orb {
+    position: absolute; top: 50%; left: 50%; width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(var(--primary-rgb), 0.4) 0%, transparent 60%);
+    transform: translate(-50%, -50%); filter: blur(40px);
+    animation: pulse-orb 4s alternate infinite;
+}
+@keyframes pulse-orb { 0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.8); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); } }
+.t-content {
+    position: relative; z-index: 2; text-align: center;
+    background: rgba(10,10,10,0.4); backdrop-filter: blur(20px);
+    padding: 48px; border-radius: 32px; border: 1px solid rgba(255,255,255,0.05);
+}
+.t-icon { font-size: 48px; color: var(--primary); margin-bottom: 24px; }
+.t-content h1 { color: #fff; font-size: 2.5rem; margin-bottom: 12px; letter-spacing: -0.05em; }
+.t-content p { color: #666; margin-bottom: 32px; }
+.t-input-group {
+    display: flex; gap: 8px; background: rgba(255,255,255,0.03);
+    padding: 8px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.1);
+}
+.t-input {
+    background: transparent; border: none; color: #fff;
+    padding: 12px 24px; outline: none; width: 250px; font-size: 15px;
+}
+.t-input::placeholder { color: #444; }
+.t-submit {
+    background: #fff; color: #000; border: none; padding: 0 24px;
+    border-radius: 99px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: 0.3s;
+}
+.t-submit:hover { background: var(--primary); color: #000; }`,
+        js: `// Estilo minimalista extremo usado por startups em modo "Stealth".`
+    },
+    {
+        id: "tpl-dev-api", category: "templates", title: "Developer Console / API",
+        html: `
+<div class="t-dev">
+    <div class="t-dev-header">
+        <h1>Ship faster.</h1>
+        <p>The universal API for modern money movement.</p>
+    </div>
+    <div class="t-mac-window">
+        <div class="t-mac-head">
+            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        </div>
+        <div class="t-mac-body">
+            <span class="cmd">curl</span> -X POST https://api.nexus.com/v1/payments \\ <br>
+            &nbsp;&nbsp;-H <span class="str">"Authorization: Bearer sk_test_123"</span> \\ <br>
+            &nbsp;&nbsp;-d <span class="str">'{"amount": 5000, "currency": "usd"}'</span>
+        </div>
+    </div>
+</div>`,
+        css: `
+.t-dev {
+    width: 100%; height: 100%; padding: 40px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 40px;
+    background: #0a0a0a; background-image: radial-gradient(#222 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+.t-dev-header { text-align: center; }
+.t-dev-header h1 { color: #fff; font-size: 3rem; margin-bottom: 12px; font-weight: 600; }
+.t-dev-header p { color: #888; font-size: 18px; }
+.t-mac-window {
+    width: 100%; max-width: 500px; background: #111;
+    border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(var(--primary-rgb), 0.1);
+    overflow: hidden;
+}
+.t-mac-head {
+    display: flex; gap: 8px; padding: 16px; background: #1a1a1a;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.t-mac-head .dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+.t-mac-body {
+    padding: 24px; font-family: 'Courier New', monospace;
+    color: #ccc; font-size: 14px; line-height: 1.8;
+}
+.t-mac-body .cmd { color: var(--primary); font-weight: bold; }
+.t-mac-body .str { color: #4ade80; }`,
+        js: `// Template focado em código e desenvolvedores (Estilo Stripe/Resend).`
+    },
+    {
+        id: "tpl-spatial-portfolio", category: "templates", title: "Spatial OS Portfolio",
+        html: `
+<div class="t-spatial">
+    <nav class="t-glass-nav">
+        <span>Work</span><span>About</span><span>Contact</span>
+    </nav>
+    <div class="t-spatial-grid">
+        <div class="t-s-card heavy-blur">
+            <h2>Design</h2>
+            <div class="t-mock-img"></div>
+        </div>
+        <div class="t-s-card medium-blur">
+            <h2>Code</h2>
+            <div class="t-mock-img" style="background:#222;"></div>
+        </div>
+    </div>
+</div>`,
+        css: `
+.t-spatial {
+    width: 100%; height: 100%; padding: 40px; display: flex; flex-direction: column;
+    align-items: center; gap: 40px;
+    background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop') center/cover;
+}
+.t-glass-nav {
+    display: flex; gap: 24px; background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    padding: 16px 32px; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.t-glass-nav span { color: #fff; font-weight: 500; cursor: pointer; }
+.t-spatial-grid {
+    display: flex; gap: 24px; width: 100%; max-width: 800px;
+}
+.t-s-card {
+    flex: 1; border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 24px;
+    border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer;
+}
+.t-s-card:hover { transform: scale(1.05) translateY(-10px); }
+.heavy-blur { background: rgba(20,20,20,0.5); backdrop-filter: blur(60px); }
+.medium-blur { background: rgba(255,255,255,0.1); backdrop-filter: blur(30px); }
+.t-s-card h2 { color: #fff; }
+.t-mock-img { width: 100%; height: 150px; background: rgba(255,255,255,0.1); border-radius: 16px; }`,
+        js: `// Uso extremo de Backdrop Filter Blur sobre uma imagem abstrata simulando o Apple VisionOS.`
+    },
+    {
+        id: "tpl-crypto-dash", category: "templates", title: "Crypto Finance Teaser",
+        html: `
+<div class="t-crypto">
+    <div class="t-c-header">
+        <h1>Trade the future.</h1>
+        <button class="t-c-btn">Connect Wallet</button>
+    </div>
+    <div class="t-c-dashboard">
+        <div class="t-asset">
+            <div><span class="t-sym">ETH</span><span class="t-name">Ethereum</span></div>
+            <div class="t-price">$3,420.50</div>
+            <div class="t-chart"></div>
+        </div>
+        <div class="t-asset">
+            <div><span class="t-sym" style="color:var(--primary)">SOL</span><span class="t-name">Solana</span></div>
+            <div class="t-price">$142.80</div>
+            <div class="t-chart" style="background: linear-gradient(90deg, transparent, var(--primary));"></div>
+        </div>
+    </div>
+</div>`,
+        css: `
+.t-crypto {
+    width: 100%; height: 100%; padding: 40px; display: flex; flex-direction: column;
+    gap: 40px; background: #050505; align-items: center; justify-content: center;
+}
+.t-c-header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.t-c-header h1 { color: #fff; font-size: 3rem; text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3); }
+.t-c-btn {
+    background: var(--primary); color: #000; font-weight: 600; padding: 16px 32px;
+    border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4);
+    transition: 0.3s;
+}
+.t-c-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.6); }
+.t-c-dashboard {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+    padding: 24px; border-radius: 24px; width: 100%; max-width: 500px;
+    display: flex; flex-direction: column; gap: 16px;
+}
+.t-asset {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px; background: #0a0a0a; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);
+    position: relative; overflow: hidden; cursor: pointer; transition: 0.3s;
+}
+.t-asset:hover { border-color: rgba(var(--primary-rgb), 0.4); background: #111; }
+.t-sym { color: #fff; font-weight: bold; font-size: 18px; margin-right: 8px; }
+.t-name { color: #666; font-size: 14px; }
+.t-price { color: #fff; font-weight: 500; font-size: 18px; z-index: 2; }
+.t-chart {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 40%;
+    background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.5));
+    opacity: 0.2; z-index: 1; border-top: 1px solid rgba(255,255,255,0.1);
+}`,
+        js: `// Dashboard estilo FinTech/Web3 com sombras de neon e gráficos simplificados no fundo dos cards.`
     }
 ];
